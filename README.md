@@ -2,6 +2,7 @@
 
 One client for the hosted Agent Commerce Network: server card, MCP tool
 calls, claim-token seats, x402-aware errors.
+Version truth (2026-12-08): this repo is 0.3.1; npm latest is 0.1.0 (publish pending). Install from npm gets 0.1.0 behavior; see CHANGELOG for 0.2/0.3 changes.
 
 ```js
 import { createMcpClient } from "@slidphi/spl-acn";
