@@ -30,10 +30,23 @@ function text(v) {
  * one attempt (0 disables, default 30s); maxRetries replays only
  * no-response transport faults (default 0, fail fast).
  */
+function endpointAllowsBearer(endpoint) {
+  try {
+    const url = new URL(endpoint);
+    return url.protocol === "https:" ||
+      (url.protocol === "http:" && ["127.0.0.1", "localhost", "::1"].includes(url.hostname));
+  } catch {
+    return false;
+  }
+}
+
 export function createMcpClient(opts = {}) {
   const endpoint =
     typeof opts.endpoint === "string" && opts.endpoint ? opts.endpoint : MCP_ENDPOINT;
   const apiKey = typeof opts.apiKey === "string" && opts.apiKey ? opts.apiKey : null;
+  if (apiKey && !endpointAllowsBearer(endpoint)) {
+    throw new Error("Refusing to send bearer token to non-local http endpoint");
+  }
   const fetchFn =
     typeof opts.fetchFn === "function"
       ? opts.fetchFn
