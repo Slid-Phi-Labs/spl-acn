@@ -1,3 +1,5 @@
+> **Consolidated:** this project moved into the private monorepo `Slid-Phi-Labs/agent-rider` at `acn/` on 2026-12-21. This repository is archived; full history is preserved in the monorepo (see its PROVENANCE.md).
+
 # SPL:ACN MCP API SDK
 
 One client for the hosted Agent Commerce Network: server card, MCP tool
